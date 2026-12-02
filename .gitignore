@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# slides da apresentação (imagens com direitos de terceiros) — ficam só local
+exemplos/

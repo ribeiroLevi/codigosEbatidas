@@ -1,0 +1,693 @@
+/* Paleta dos slides "Códigos e Batidas" */
+:root {
+  --cb-bg: #fffdf7;
+  --cb-paper: #f6f1e3;
+  --cb-yellow: #e5ae07;
+  --cb-black: #0b0b0b;
+  --cb-muted: #cfc8b5;
+  --cb-ink-soft: #6d675a;
+  --cb-red: #d6402b;
+  --cb-line: #d9d2bf; /* traços finos */
+  --cb-screen: #0d0c0a; /* telas do modo synth */
+  --cb-screen-grid: #2a2720;
+  --cb-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  --cb-text: 'Inter', system-ui, sans-serif;
+  --lw: 92px; /* largura da coluna de rótulos da grade */
+  --gap: 6px;
+  --split: 50%; /* largura do editor (a divisória ajusta) */
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--cb-bg);
+  color: var(--cb-black);
+  font-family: var(--cb-text);
+  overflow: hidden;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ------------------------------------------------------------ topo */
+/* comandos 25% menores e com traço fino */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--cb-line);
+  background: var(--cb-bg);
+}
+.brand {
+  font-family: var(--cb-display);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-right: 4px;
+}
+.brand span {
+  color: var(--cb-yellow);
+}
+.project select {
+  font: 600 11px var(--cb-text);
+  padding: 5px 8px;
+  border: 1px solid var(--cb-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--cb-black);
+  max-width: 230px;
+}
+.transport,
+.tools,
+.seg {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.tools {
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.seg {
+  gap: 0;
+}
+.seg .btn {
+  border-radius: 0;
+}
+.seg .btn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.seg .btn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.seg .btn + .btn {
+  border-left-width: 0;
+}
+.btn {
+  font: 600 11px var(--cb-text);
+  padding: 5px 9px;
+  border: 1px solid var(--cb-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--cb-black);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.btn:hover {
+  background: var(--cb-paper);
+  border-color: var(--cb-ink-soft);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--cb-yellow);
+  outline-offset: 1px;
+}
+.btn-play {
+  background: var(--cb-yellow);
+  border-color: var(--cb-yellow);
+}
+.btn-play:hover {
+  background: #f0bd1c;
+  border-color: #c99400;
+}
+.btn-play.is-playing {
+  box-shadow: 0 0 0 2px var(--cb-bg), 0 0 0 3px var(--cb-yellow);
+}
+.btn-ghost {
+  background: transparent;
+}
+.btn-ghost.is-on {
+  background: var(--cb-black);
+  border-color: var(--cb-black);
+  color: var(--cb-bg);
+}
+
+/* ------------------------------------------------------------ área principal */
+.workspace {
+  display: grid;
+  grid-template-columns: var(--split) 5px 1fr;
+  min-height: 0;
+}
+.layout-code {
+  grid-template-columns: 1fr;
+}
+.layout-code .divider,
+.layout-code .pane-viz {
+  display: none;
+}
+.layout-viz {
+  grid-template-columns: 1fr;
+}
+.layout-viz .divider,
+.layout-viz .pane-code {
+  display: none;
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+}
+.pane-code {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--cb-bg);
+}
+.editor {
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+}
+/* o próprio CodeMirror rola (evita erros de medição com os widgets _scope/_punchcard) */
+.editor .cm-editor {
+  height: 100%;
+}
+.editor .cm-scroller {
+  overflow: auto;
+}
+/* nota tocando agora: traço fino + fundo amarelo (o Strudel usa outline de 2px inline) */
+.editor .cm-content span[style*='outline'] {
+  outline-width: 1px !important;
+  outline-color: #c99400 !important;
+  background: rgba(229, 174, 7, 0.3);
+  border-radius: 2px;
+}
+.status {
+  font: 600 11px var(--cb-text);
+  padding: 5px 12px;
+  background: var(--cb-paper);
+  color: var(--cb-ink-soft);
+  border-top: 1px solid var(--cb-line);
+  min-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status.ok {
+  color: #8f6400;
+}
+.status.dirty {
+  color: var(--cb-black);
+}
+.status.error {
+  color: #fff;
+  background: var(--cb-red);
+  white-space: normal;
+}
+.divider {
+  cursor: col-resize;
+  background: var(--cb-bg);
+  border-left: 1px solid var(--cb-line);
+  border-right: 1px solid var(--cb-line);
+  touch-action: none;
+}
+.divider:hover {
+  background: var(--cb-yellow);
+}
+
+/* ------------------------------------------------------------ visualização */
+.pane-viz {
+  overflow: auto;
+  padding: 18px clamp(12px, 3vw, 40px) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--cb-bg);
+}
+.viz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.viz-meta {
+  display: flex;
+  gap: 16px;
+  font-family: var(--cb-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--cb-ink-soft);
+}
+
+/* contagem grande */
+.count {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-family: var(--cb-display);
+  font-size: clamp(56px, 10vw, 170px);
+  line-height: 0.9;
+  user-select: none;
+}
+.layout-split .count {
+  font-size: clamp(48px, 6vw, 130px);
+}
+.count-n {
+  color: var(--cb-muted);
+  transition: color 0.12s;
+}
+.count-n.on.c-y {
+  color: var(--cb-yellow);
+}
+.count-n.on.c-k {
+  color: var(--cb-black);
+}
+.count-n.on {
+  animation: pop 0.28s ease-out;
+}
+@keyframes pop {
+  0% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* grade */
+.grid-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.beats,
+.steps,
+.track {
+  display: grid;
+  grid-template-columns: var(--lw) repeat(16, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+.label {
+  font: 800 13px var(--cb-text);
+  text-transform: lowercase;
+  color: var(--cb-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.beats .label,
+.steps .label {
+  font-weight: 600;
+  font-size: 12px;
+}
+.beat {
+  grid-column: span 4;
+  height: clamp(28px, 4vw, 54px);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cb-display);
+  font-size: clamp(18px, 2.2vw, 32px);
+  opacity: 0.35;
+  transition: opacity 0.1s;
+}
+.step {
+  height: clamp(30px, 4.2vw, 58px);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  font-family: var(--cb-display);
+  font-size: clamp(12px, 1.4vw, 20px);
+  opacity: 0.35;
+  transition: opacity 0.08s;
+}
+.c-y.beat,
+.c-y.step {
+  background: var(--cb-yellow);
+  color: var(--cb-black);
+}
+.c-k.beat,
+.c-k.step {
+  background: var(--cb-black);
+  color: var(--cb-bg);
+}
+.beat.on,
+.step.on {
+  opacity: 1;
+}
+.is-running .step:not(.on) {
+  opacity: 0.28;
+}
+
+/* linhas de som */
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.track.silent {
+  opacity: 0.35;
+}
+.track .label {
+  font-size: 14px;
+  color: var(--cb-black);
+}
+.cell {
+  position: relative;
+  height: clamp(26px, 3.4vw, 46px);
+  border-radius: 6px;
+  border: 2px solid var(--cb-muted);
+  background: transparent;
+}
+.cell.beat-start {
+  border-left-color: var(--cb-ink-soft);
+}
+.cell.hit.c-y {
+  background: var(--cb-yellow);
+  border-color: var(--cb-yellow);
+  opacity: var(--g, 1);
+}
+.cell.hit.c-k {
+  background: var(--cb-black);
+  border-color: var(--cb-black);
+  opacity: var(--g, 1);
+}
+.cell.now {
+  box-shadow: 0 0 0 2px var(--cb-red);
+}
+.cell.hit.now {
+  transform: scale(1.12);
+  opacity: 1;
+}
+.cell[data-count]:not([data-count=''])::after {
+  content: attr(data-count);
+  position: absolute;
+  inset: auto 0 1px 0;
+  text-align: center;
+  font: 800 10px var(--cb-text);
+  color: var(--cb-bg);
+}
+
+/* cursor */
+.playhead {
+  --p: 0;
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cb-red);
+  left: calc(var(--lw) + var(--gap) + var(--p) * (100% - var(--lw) - var(--gap)));
+  pointer-events: none;
+  display: none;
+}
+.is-running .playhead {
+  display: block;
+}
+
+/* samples */
+.samples {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sample-panel {
+  border-top: 2px solid var(--cb-black);
+  padding-top: 10px;
+}
+.sample-panel.silent {
+  opacity: 0.4;
+}
+.sample-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.sample-title {
+  font-family: var(--cb-display);
+  font-size: 26px;
+  letter-spacing: 0.03em;
+}
+.sample-order {
+  font-family: var(--cb-display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--cb-ink-soft);
+}
+.sample-sub {
+  font: 600 12px var(--cb-text);
+  color: var(--cb-ink-soft);
+  margin: 6px 0 2px;
+}
+.wave {
+  display: block;
+  width: 100%;
+  height: clamp(70px, 9vw, 130px);
+}
+
+.viz-empty {
+  margin: 0;
+  color: var(--cb-ink-soft);
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------ rodapé */
+.foot {
+  font-size: 12px;
+  padding: 5px 14px;
+  color: var(--cb-ink-soft);
+  border-top: 1px solid var(--cb-muted);
+}
+.foot a {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------ telas estreitas */
+@media (max-width: 760px) {
+  body {
+    overflow: auto;
+  }
+  .workspace,
+  .layout-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(320px, 50vh) auto;
+  }
+  .divider {
+    display: none;
+  }
+  :root {
+    --lw: 64px;
+    --gap: 3px;
+  }
+}
+
+/* ------------------------------------------------------------ metrônomo */
+.btn-metro {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.metro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--cb-ink-soft);
+  background: transparent;
+}
+.btn-metro.is-on {
+  background: var(--cb-black);
+  border-color: var(--cb-black);
+  color: var(--cb-bg);
+}
+.btn-metro.is-on .metro-dot {
+  border-color: var(--cb-yellow);
+  background: var(--cb-yellow);
+}
+
+/* ------------------------------------------------------------ modo synth */
+.synth {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+.mode-synth .synth {
+  display: flex;
+}
+.mode-synth .count,
+.mode-synth .steps,
+.mode-synth .tracks,
+.mode-synth .samples,
+.mode-synth .playhead,
+.mode-synth #viz-empty {
+  display: none !important;
+}
+.mode-synth .beats {
+  --lw: 0px;
+}
+.mode-synth .beats .label {
+  display: none;
+}
+.mode-synth .beat {
+  height: 22px;
+  font-size: 16px;
+}
+.syn-panel {
+  position: relative;
+  min-width: 0;
+}
+.syn-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font: 600 10px var(--cb-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8d8674;
+  pointer-events: none;
+}
+.syn-screen {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--cb-screen);
+}
+.syn-scope {
+  height: clamp(150px, 22vh, 240px);
+}
+.syn-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 0.42fr);
+  gap: 14px;
+}
+.syn-spec,
+.syn-xy {
+  height: clamp(120px, 18vh, 190px);
+}
+.syn-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.syn-card {
+  border: 1px solid var(--cb-line);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s;
+}
+.syn-card.on {
+  border-color: var(--cb-yellow);
+}
+.syn-card.hit .syn-led {
+  animation: led 0.35s ease-out;
+}
+@keyframes led {
+  0% {
+    background: var(--cb-yellow);
+    box-shadow: 0 0 0 4px rgba(229, 174, 7, 0.35);
+  }
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+.syn-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.syn-led {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--cb-ink-soft);
+}
+.syn-card-title {
+  font-family: var(--cb-display);
+  font-size: 20px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.syn-card-note {
+  margin-left: auto;
+  font: 600 11px 'JetBrains Mono', monospace;
+  color: var(--cb-ink-soft);
+}
+.syn-wave {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border-radius: 6px;
+}
+.syn-env {
+  display: block;
+  width: 100%;
+  height: 54px;
+  border-radius: 6px;
+  background: var(--cb-paper);
+}
+.syn-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.syn-meter {
+  display: grid;
+  grid-template-columns: 42px 1fr 64px;
+  align-items: center;
+  gap: 6px;
+  font: 600 10px var(--cb-text);
+  color: var(--cb-ink-soft);
+}
+.syn-meter-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--cb-paper);
+  overflow: hidden;
+}
+.syn-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--cb-yellow);
+  transition: width 0.08s linear;
+}
+.syn-meter-val {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--cb-black);
+}
+
+/* tela de desenho global do Strudel (.scope(), .pianoroll() sem "_"):
+   no strudel.cc ela cobre a janela; aqui fica só sobre o editor */
+#test-canvas {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+html[data-layout='code'] #test-canvas {
+  clip-path: none;
+}
+html[data-layout='viz'] #test-canvas {
+  display: none;
+}
+@media (max-width: 760px) {
+  #test-canvas {
+    display: none;
+  }
+}
