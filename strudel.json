@@ -1,11 +1,43 @@
 {
-  "_base": "https://raw.githubusercontent.com/ribeiroLevi/codigosEbatidas/main/",
-  "kick": ["kick1.wav", "kick2.wav", "kick3.wav", "snare1.wav"],
-  "snare": ["snare1.wav", "snare2.wav", "snare3.wav"],
-  "sample": ["sample1.wav","sample2.wav","sample3.wav","sample4.wav","sample5.wav"]
-  "hh": ["hh1.wav", "hh2.wav", "hh3.wav"],
-  "oh": ["oh1.wav", "oh2.wav", "oh3.wav"],
-  "perc": ["perc1.wav", "perc2.wav", "perc3.wav"],
-  "bass": ["808 - Ancentry.wav", "808 - Ancentry.wav", "808 - Bosco.wav"],
-  "atm": ["atm.wav"]
+  "_base": "https://raw.githubusercontent.com/ribeiroLevi/codigosEbatidas/main/samples/",
+  "atm": [
+    "atm/atm.wav"
+  ],
+  "bass": [
+    "bass/808-ancentry.wav",
+    "bass/808-aphex.wav",
+    "bass/808-bosco.wav"
+  ],
+  "hh": [
+    "hh/hh1.wav",
+    "hh/hh2.wav",
+    "hh/hh3.wav"
+  ],
+  "kick": [
+    "kick/kick1.wav",
+    "kick/kick2.wav",
+    "kick/kick3.wav"
+  ],
+  "oh": [
+    "oh/oh1.wav",
+    "oh/oh2.wav",
+    "oh/oh3.wav"
+  ],
+  "perc": [
+    "perc/perc1.wav",
+    "perc/perc2.wav",
+    "perc/perc3.wav"
+  ],
+  "sample": [
+    "sample/sample1.wav",
+    "sample/sample2.wav",
+    "sample/sample3.wav",
+    "sample/sample4.wav",
+    "sample/sample5.wav"
+  ],
+  "snare": [
+    "snare/snare1.wav",
+    "snare/snare2.wav",
+    "snare/snare3.wav"
+  ]
 }

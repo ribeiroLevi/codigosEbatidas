@@ -11,15 +11,8 @@
 
 const ratchet = register('ratchet', (pat) => pat.sometimes(ply(2)))
 
-samples({
-  kick: ['kick1.wav', 'kick2.wav', 'kick3.wav'],
-  snare: ['snare1.wav', 'snare2.wav', 'snare3.wav'],
-  hh: ['hh1.wav', 'hh2.wav', 'hh3.wav'],
-  oh: ['oh1.wav', 'oh2.wav', 'oh3.wav'],
-  perc: ['perc1.wav', 'perc2.wav', 'perc3.wav'],
-  atm: ['atm.wav'],
-  sample:['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav','sample5.wav'],
-}, 'https://raw.githubusercontent.com/ribeiroLevi/codigosEbatidas/main/');
+// carrega todos os sons da pasta samples/ (lista gerada em strudel.json)
+samples('github:ribeiroLevi/codigosEbatidas');
 // **************** NÃO ALTERAR ***************** //
 
 //Define o BPM (Batidas/Minuto/Intervalo)
